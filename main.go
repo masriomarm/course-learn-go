@@ -1,17 +1,8 @@
 package main
 
-func yearsUntilEvents(age int) (yearsUntilAdult, yearsUntilDrinking, yearsUntilCarRental int) {
-	yearsUntilAdult = 18 - age
-	if yearsUntilAdult < 0 {
-		yearsUntilAdult = 0
-	}
-	yearsUntilDrinking = 21 - age
-	if yearsUntilDrinking < 0 {
-		yearsUntilDrinking = 0
-	}
-	yearsUntilCarRental = 25 - age
-	if yearsUntilCarRental < 0 {
-		yearsUntilCarRental = 0
-	}
-	return
+func reformat(message string, formatter func(string) string) string {
+	result := formatter(message)
+	result = formatter(result)
+	result = formatter(result)
+	return "TEXTIO: " + result
 }
