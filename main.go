@@ -1,32 +1,63 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
-func printReports(intro, body, outro string) {
+func bootup() {
 	// ?
-	printCostReport(func(msg string) int {
-		return len(msg) * 2
-	}, intro)
-	printCostReport(func(msg string) int {
-		return len(msg) * 3
-	}, body)
-	printCostReport(func(msg string) int {
-		return len(msg) * 4
-	}, outro)
+	done := func() {
+		fmt.Println("TEXTIO BOOTUP DONE")
+	}
+	defer done()
+
+	ok := connectToDB()
+	if !ok {
+		return
+	}
+	ok = connectToPaymentProvider()
+	if !ok {
+		return
+	}
+	fmt.Println("All systems ready!")
 }
 
 // don't touch below this line
 
-func main() {
-	printReports(
-		"Welcome to the Hotel California",
-		"Such a lovely place",
-		"Plenty of room at the Hotel California",
-	)
+var shouldConnectToDB = true
+
+func connectToDB() bool {
+	fmt.Println("Connecting to database...")
+	if shouldConnectToDB {
+		fmt.Println("Connected!")
+		return true
+	}
+	fmt.Println("Connection failed")
+	return false
 }
 
-func printCostReport(costCalculator func(string) int, message string) {
-	cost := costCalculator(message)
-	fmt.Printf(`Message: "%s" Cost: %v cents`, message, cost)
-	fmt.Println()
+var shouldConnectToPaymentProvider = true
+
+func connectToPaymentProvider() bool {
+	fmt.Println("Connecting to payment provider...")
+	if shouldConnectToPaymentProvider {
+		fmt.Println("Connected!")
+		return true
+	}
+	fmt.Println("Connection failed")
+	return false
+}
+
+func test(dbSuccess, paymentSuccess bool) {
+	shouldConnectToDB = dbSuccess
+	shouldConnectToPaymentProvider = paymentSuccess
+	bootup()
+	fmt.Println("====================================")
+}
+
+func main() {
+	test(true, true)
+	test(false, true)
+	test(true, false)
+	test(false, false)
 }
