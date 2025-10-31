@@ -2,6 +2,14 @@ package main
 
 // ?
 
+func (u User) SendMessage(message string, messageLength int) (msg string, status bool) {
+	if messageLength <= u.MessageCharLimit {
+		return message, true
+	} else {
+		return "", false
+	}
+}
+
 // don't touch below this line
 
 type User struct {
