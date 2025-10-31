@@ -1,63 +1,29 @@
 package main
 
-import (
-	"fmt"
-)
+type messageToSend struct {
+	message   string
+	sender    user
+	recipient user
+}
 
-func bootup() {
+type user struct {
+	name   string
+	number int
+}
+
+func isValidUser(user_s user) bool {
+	if user_s.name != "" && user_s.number != 0 {
+		return true
+	} else {
+		return false
+	}
+}
+
+func canSendMessage(mToSend messageToSend) bool {
 	// ?
-	done := func() {
-		fmt.Println("TEXTIO BOOTUP DONE")
-	}
-	defer done()
-
-	ok := connectToDB()
-	if !ok {
-		return
-	}
-	ok = connectToPaymentProvider()
-	if !ok {
-		return
-	}
-	fmt.Println("All systems ready!")
-}
-
-// don't touch below this line
-
-var shouldConnectToDB = true
-
-func connectToDB() bool {
-	fmt.Println("Connecting to database...")
-	if shouldConnectToDB {
-		fmt.Println("Connected!")
+	if isValidUser(mToSend.sender) && isValidUser(mToSend.recipient) {
 		return true
+	} else {
+		return false
 	}
-	fmt.Println("Connection failed")
-	return false
-}
-
-var shouldConnectToPaymentProvider = true
-
-func connectToPaymentProvider() bool {
-	fmt.Println("Connecting to payment provider...")
-	if shouldConnectToPaymentProvider {
-		fmt.Println("Connected!")
-		return true
-	}
-	fmt.Println("Connection failed")
-	return false
-}
-
-func test(dbSuccess, paymentSuccess bool) {
-	shouldConnectToDB = dbSuccess
-	shouldConnectToPaymentProvider = paymentSuccess
-	bootup()
-	fmt.Println("====================================")
-}
-
-func main() {
-	test(true, true)
-	test(false, true)
-	test(true, false)
-	test(false, false)
 }
