@@ -1,29 +1,12 @@
 package main
 
-type messageToSend struct {
-	message   string
-	sender    user
-	recipient user
+type authenticationInfo struct {
+	username string
+	password string
 }
 
-type user struct {
-	name   string
-	number int
-}
+// create the method below
 
-func isValidUser(user_s user) bool {
-	if user_s.name != "" && user_s.number != 0 {
-		return true
-	} else {
-		return false
-	}
-}
+func (authenticationInfo) fromat() string {
 
-func canSendMessage(mToSend messageToSend) bool {
-	// ?
-	if isValidUser(mToSend.sender) && isValidUser(mToSend.recipient) {
-		return true
-	} else {
-		return false
-	}
 }
