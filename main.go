@@ -1,28 +1,26 @@
 package main
 
+// ?
+
+// don't touch below this line
+
 type User struct {
 	Name string
 	Membership
 }
 
 type Membership struct {
-	MessageCharLimit int
 	Type             string
+	MessageCharLimit int
 }
 
 func newUser(name string, membershipType string) User {
-	// ?
-	ret := User{
-		Name: name,
-		Membership: Membership{
-			Type:             membershipType,
-			MessageCharLimit: 100,
-		},
+	membership := Membership{Type: membershipType}
+	if membershipType == "premium" {
+		membership.MessageCharLimit = 1000
+	} else {
+		membership.Type = "standard"
+		membership.MessageCharLimit = 100
 	}
-
-	if ret.Type == "premium" {
-		ret.MessageCharLimit = 1000
-	}
-
-	return ret
+	return User{Name: name, Membership: membership}
 }
