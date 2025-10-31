@@ -1,15 +1,28 @@
 package main
 
-import "fmt"
-
-type authenticationInfo struct {
-	username string
-	password string
+type User struct {
+	Name string
+	Membership
 }
 
-// create the method below
+type Membership struct {
+	MessageCharLimit int
+	Type             string
+}
 
-func (a authenticationInfo) getBasicAuth() string {
-	ret := fmt.Sprintf("Authorization: Basic %v:%v", a.username, a.password)
+func newUser(name string, membershipType string) User {
+	// ?
+	ret := User{
+		Name: name,
+		Membership: Membership{
+			Type:             membershipType,
+			MessageCharLimit: 100,
+		},
+	}
+
+	if ret.Type == "premium" {
+		ret.MessageCharLimit = 1000
+	}
+
 	return ret
 }
