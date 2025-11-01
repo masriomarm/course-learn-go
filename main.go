@@ -1,37 +1,53 @@
 package main
 
-import (
-	"fmt"
-	"time"
-)
-
-func sendMessage(msg message) (string, int) {
+func getExpenseReport(e expense) (string, float64) {
 	// ?
-	text := msg.getMessage()
-	return text, 3 * len(text)
+	m, ok := e.(email)
+	if ok {
+		return m.toAddress, m.cost()
+	}
+	s, ok := e.(sms)
+	if ok {
+		return s.toPhoneNumber, s.cost()
+	}
+
+	return "", 0.0
 }
 
-type message interface {
-	// ?
-	getMessage() string
+// don't touch below this line
+
+type expense interface {
+	cost() float64
 }
 
-// don't edit below this line
-
-type birthdayMessage struct {
-	birthdayTime  time.Time
-	recipientName string
+type email struct {
+	isSubscribed bool
+	body         string
+	toAddress    string
 }
 
-func (bm birthdayMessage) getMessage() string {
-	return fmt.Sprintf("Hi %s, it is your birthday on %s", bm.recipientName, bm.birthdayTime.Format(time.RFC3339))
+type sms struct {
+	isSubscribed  bool
+	body          string
+	toPhoneNumber string
 }
 
-type sendingReport struct {
-	reportName    string
-	numberOfSends int
+type invalid struct{}
+
+func (e email) cost() float64 {
+	if !e.isSubscribed {
+		return float64(len(e.body)) * .05
+	}
+	return float64(len(e.body)) * .01
 }
 
-func (sr sendingReport) getMessage() string {
-	return fmt.Sprintf(`Your "%s" report is ready. You've sent %v messages.`, sr.reportName, sr.numberOfSends)
+func (s sms) cost() float64 {
+	if !s.isSubscribed {
+		return float64(len(s.body)) * .1
+	}
+	return float64(len(s.body)) * .03
+}
+
+func (i invalid) cost() float64 {
+	return 0.0
 }
