@@ -1,51 +1,35 @@
 package main
 
-func getExpenseReport(e expense) (string, float64) {
-	// ?
-	switch t := e.(type) {
-	case email:
-		return t.toAddress, t.cost()
-	case sms:
-		return t.toPhoneNumber, t.cost()
-	default:
-		return "", 0.0
-	}
+type formatter interface {
+	format() (formatted string)
 }
 
-// don't touch below this line
+// Don't Touch below this line
 
-type expense interface {
-	cost() float64
+func sendMessage(format formatter) string {
+	return format.format() // Adjusted to call Format without an argument
 }
 
-type email struct {
-	isSubscribed bool
-	body         string
-	toAddress    string
+type plainText struct {
+	message string
+}
+type bold struct {
+	message string
+}
+type code struct {
+	message string
 }
 
-type sms struct {
-	isSubscribed  bool
-	body          string
-	toPhoneNumber string
+func (p plainText) format() (formatted string) {
+	return p.message
 }
-
-type invalid struct{}
-
-func (e email) cost() float64 {
-	if !e.isSubscribed {
-		return float64(len(e.body)) * .05
-	}
-	return float64(len(e.body)) * .01
+func (b bold) format() (formatted string) {
+	ret := b.message
+	ret = "**" + ret + "**"
+	return ret
 }
-
-func (s sms) cost() float64 {
-	if !s.isSubscribed {
-		return float64(len(s.body)) * .1
-	}
-	return float64(len(s.body)) * .03
-}
-
-func (i invalid) cost() float64 {
-	return 0.0
+func (c code) format() (formatted string) {
+	ret := c.message
+	ret = "`" + ret + "`"
+	return ret
 }
