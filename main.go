@@ -2,16 +2,14 @@ package main
 
 func getExpenseReport(e expense) (string, float64) {
 	// ?
-	m, ok := e.(email)
-	if ok {
-		return m.toAddress, m.cost()
+	switch t := e.(type) {
+	case email:
+		return t.toAddress, t.cost()
+	case sms:
+		return t.toPhoneNumber, t.cost()
+	default:
+		return "", 0.0
 	}
-	s, ok := e.(sms)
-	if ok {
-		return s.toPhoneNumber, s.cost()
-	}
-
-	return "", 0.0
 }
 
 // don't touch below this line
