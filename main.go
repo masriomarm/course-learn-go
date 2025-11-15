@@ -1,20 +1,33 @@
 package main
 
 import (
-	"errors"
+	"fmt"
+	"strconv"
 )
 
-func validateStatus(status string) error {
+func fizzbuzz() {
 	// ?
-	if status == "" {
-		return errors.New("status cannot be empty")
+	for num := 1; num <= 100; num++ {
+		text := strconv.Itoa(num)
+		mod3 := num%3 == 0
+		mod5 := num%5 == 0
+		mod3_mod5 := mod3 && mod5
+		if mod3_mod5 {
+			text = "fizzbuzz"
+		} else {
+			if mod3 {
+				text = "fizz"
+			}
+			if mod5 {
+				text = "buzz"
+			}
+		}
+		fmt.Println(text)
 	}
+}
 
-	lenght := len(status)
+// don't touch below this line
 
-	if lenght > 140 {
-		return errors.New("status exceeds 140 characters")
-	}
-
-	return nil
+func main() {
+	fizzbuzz()
 }
