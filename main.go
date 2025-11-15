@@ -2,32 +2,40 @@ package main
 
 import (
 	"fmt"
-	"strconv"
 )
 
-func fizzbuzz() {
-	// ?
-	for num := 1; num <= 100; num++ {
-		text := strconv.Itoa(num)
-		mod3 := num%3 == 0
-		mod5 := num%5 == 0
-		mod3_mod5 := mod3 && mod5
-		if mod3_mod5 {
-			text = "fizzbuzz"
-		} else {
-			if mod3 {
-				text = "fizz"
-			}
-			if mod5 {
-				text = "buzz"
-			}
+func IsPrime(target int) bool {
+	if target == 2 {
+		return true
+	}
+	if target%2 == 0 {
+		return false
+	}
+	for num := 3; num*num <= target; num += 2 {
+		if target%num == 0 {
+			return false
 		}
-		fmt.Println(text)
+	}
+	return true
+}
+func printPrimes(max int) {
+	for num := 2; num < max+1; num++ {
+		if IsPrime(num) {
+			fmt.Println(num)
+		}
 	}
 }
 
-// don't touch below this line
+// don't edit below this line
+
+func test(max int) {
+	fmt.Printf("Primes up to %v:\n", max)
+	printPrimes(max)
+	fmt.Println("===============================================================")
+}
 
 func main() {
-	fizzbuzz()
+	test(10)
+	test(20)
+	test(30)
 }
