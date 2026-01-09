@@ -1,21 +1,48 @@
 package main
 
-import "fmt"
-
-func createMatrix(rows, cols int) [][]int {
-	// ?
-	ret := make([][]int, rows)
-
-	for row := 0; row < rows; row++ {
-		tmp := make([]int, cols)
-		for col := 0; col < cols; col++ {
-			tmp[col] = row * col
-		}
-		ret[row] = tmp
-	}
-	return ret
+type Message interface {
+	Type() string
 }
 
-func main() {
-	fmt.Println(createMatrix(5, 5))
+type TextMessage struct {
+	Sender  string
+	Content string
+}
+
+func (tm TextMessage) Type() string {
+	return "text"
+}
+
+type MediaMessage struct {
+	Sender    string
+	MediaType string
+	Content   string
+}
+
+func (mm MediaMessage) Type() string {
+	return "media"
+}
+
+type LinkMessage struct {
+	Sender  string
+	URL     string
+	Content string
+}
+
+func (lm LinkMessage) Type() string {
+	return "link"
+}
+
+// Don't touch above this line
+
+func filterMessages(messages []Message, filterType string) []Message {
+	// ?
+	ret := []Message{}
+	for _, typeMsg := range messages {
+		if typeMsg.Type() == filterType {
+			ret = append(ret, typeMsg)
+		}
+	}
+	return ret
+
 }
