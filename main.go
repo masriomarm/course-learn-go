@@ -1,48 +1,31 @@
 package main
 
-type Message interface {
-	Type() string
+func isUppercase(r rune) bool {
+	return r >= 'A' && r <= 'Z'
 }
 
-type TextMessage struct {
-	Sender  string
-	Content string
+func isDigit(r rune) bool {
+	return r >= '0' && r <= '9'
 }
 
-func (tm TextMessage) Type() string {
-	return "text"
-}
-
-type MediaMessage struct {
-	Sender    string
-	MediaType string
-	Content   string
-}
-
-func (mm MediaMessage) Type() string {
-	return "media"
-}
-
-type LinkMessage struct {
-	Sender  string
-	URL     string
-	Content string
-}
-
-func (lm LinkMessage) Type() string {
-	return "link"
-}
-
-// Don't touch above this line
-
-func filterMessages(messages []Message, filterType string) []Message {
+func isValidPassword(password string) bool {
 	// ?
-	ret := []Message{}
-	for _, typeMsg := range messages {
-		if typeMsg.Type() == filterType {
-			ret = append(ret, typeMsg)
+	if len(password) < 5 || len(password) > 12 {
+		return false
+	}
+
+	hasDigit := false
+	hasUpper := false
+	for _, charPass := range password {
+		if isUppercase(charPass) {
+			hasUpper = true
+		}
+		if isDigit(charPass) {
+			hasDigit = true
+		}
+		if hasDigit && hasUpper {
+			return true
 		}
 	}
-	return ret
-
+	return false
 }
