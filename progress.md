@@ -1,3 +1,79 @@
+## `CH9-L1`
+
+Maps
+
+Maps are similar to JavaScript objects, Python dictionaries, and Ruby hashes. Maps are a data structure that provides key->value mapping.
+
+The zero value of a map is nil.
+
+We can create a map by using a literal or by using the make() function:
+
+``` go
+ages := make(map[string]int)
+ages["John"] = 37
+ages["Mary"] = 24
+ages["Mary"] = 21 // overwrites 24
+
+ages = map[string]int{
+  "John": 37,
+  "Mary": 21,
+}
+```
+
+The `len()` function works on a map, it returns the total number of key/value pairs.
+
+``` go
+ages = map[string]int{
+  "John": 37,
+  "Mary": 21,
+}
+fmt.Println(len(ages)) // 2
+```
+
+Assignment
+
+We can speed up our contact-info lookups by using a map!
+
+    Key-based map lookup: O(1)
+    Slice brute-force search: O(n)
+
+Complete the `getUserMap` function. It takes a slice of names and a slice of phone numbers, and returns a map of name -> user structs and an error. A user struct just contains a user's name and phone number. The first element in the names slice pairs with the first phone number, and so on.
+
+If the length of names and `phoneNumbers` is not equal, return an error with the string "invalid sizes".
+
+## `CH8-L19`
+
+Message Tagger
+
+`Textio` needs a way to tag messages based on specific criteria.
+
+Assignment
+
+- Complete the `tagMessages` function. It should take a slice of sms messages, and a function (that takes an sms as input and returns a slice of strings) as inputs. And it should return a slice of sms messages.
+    - It should loop through each message and set the tags to the result of the passed in function.
+    - Be sure to modify the messages of the original slice using bracket notation messages[i].
+    - Ensure the tags field contains an initialized slice. No nil slices.
+- Complete the tagger function. It should take an sms message and return a slice of strings.
+    - For any message that contains "urgent" (regardless of casing) in the content, the Urgent tag should be applied first.
+    - For any message that contains "sale" (regardless of casing), the Promo tag should be applied second.
+
+Regardless of casing just means that even `"uRGent"` or `"SALE"` should trigger the tag.
+
+Example usage:
+
+``` go
+messages := []sms{
+	{id: "001", content: "Urgent! Last chance to see!"},
+	{id: "002", content: "Big sale on all items!"},
+	// Additional messages...
+}
+taggedMessages := tagMessages(messages, tagger)
+// `taggedMessages` will now have tags based on the content.
+// 001 = [Urgent]
+// 002 = [Promo]
+```
+
+
 ## `CH8-L17`
 
 Message Filter

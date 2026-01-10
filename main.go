@@ -1,31 +1,23 @@
 package main
 
-func isUppercase(r rune) bool {
-	return r >= 'A' && r <= 'Z'
-}
+import "errors"
 
-func isDigit(r rune) bool {
-	return r >= '0' && r <= '9'
-}
-
-func isValidPassword(password string) bool {
+func getUserMap(names []string, phoneNumbers []int) (map[string]user, error) {
 	// ?
-	if len(password) < 5 || len(password) > 12 {
-		return false
+	ret := make(map[string]user)
+	if len(names) != len(phoneNumbers) {
+		return nil, errors.New("invalid sizes")
 	}
 
-	hasDigit := false
-	hasUpper := false
-	for _, charPass := range password {
-		if isUppercase(charPass) {
-			hasUpper = true
-		}
-		if isDigit(charPass) {
-			hasDigit = true
-		}
-		if hasDigit && hasUpper {
-			return true
-		}
+	for indx, name := range names {
+		tempUser := user{name, phoneNumbers[indx]}
+		ret[name] = tempUser
 	}
-	return false
+
+	return ret, nil
+}
+
+type user struct {
+	name        string
+	phoneNumber int
 }
