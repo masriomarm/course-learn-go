@@ -1,23 +1,15 @@
 package main
 
-import "errors"
-
-func getUserMap(names []string, phoneNumbers []int) (map[string]user, error) {
-	// ?
-	ret := make(map[string]user)
-	if len(names) != len(phoneNumbers) {
-		return nil, errors.New("invalid sizes")
+func getNameCounts(names []string) map[rune]map[string]int {
+	// Your code here
+	ret := make(map[rune]map[string]int)
+	for _, name := range names {
+		first := []rune(name)[0]
+		if ret[first] == nil {
+			ret[first] = map[string]int{name: 1}
+		} else {
+			ret[first][name]++
+		}
 	}
-
-	for indx, name := range names {
-		tempUser := user{name, phoneNumbers[indx]}
-		ret[name] = tempUser
-	}
-
-	return ret, nil
-}
-
-type user struct {
-	name        string
-	phoneNumber int
+	return ret
 }
