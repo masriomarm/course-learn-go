@@ -1,25 +1,17 @@
 package main
 
-type Analytics struct {
-	MessagesTotal     int
-	MessagesFailed    int
-	MessagesSucceeded int
-}
+import (
+	"strings"
+)
 
-type Message struct {
-	Recipient string
-	Success   bool
-}
-
-// don't touch above this line
-
-func analyzeMessage(ptrAnalytics *Analytics, msg Message) {
-	if msg.Success {
-		ptrAnalytics.MessagesSucceeded++
-	} else {
-		ptrAnalytics.MessagesFailed++
+func removeProfanity(message *string) {
+	if message == nil {
+		return
 	}
-	ptrAnalytics.MessagesTotal++
-}
 
-// ?
+	messageVal := *message
+	messageVal = strings.ReplaceAll(messageVal, "fubb", "****")
+	messageVal = strings.ReplaceAll(messageVal, "shiz", "****")
+	messageVal = strings.ReplaceAll(messageVal, "witch", "*****")
+	*message = messageVal
+}
