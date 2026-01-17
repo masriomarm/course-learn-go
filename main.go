@@ -1,15 +1,16 @@
 package main
 
-func getNameCounts(names []string) map[rune]map[string]int {
-	// Your code here
-	ret := make(map[rune]map[string]int)
-	for _, name := range names {
-		first := []rune(name)[0]
-		if ret[first] == nil {
-			ret[first] = map[string]int{name: 1}
-		} else {
-			ret[first][name]++
+import "strings"
+
+func countDistinctWords(messages []string) int {
+	// ?
+	wordsDistinct := make(map[string]struct{})
+	for _, msg := range messages {
+		wordsMsg := strings.Fields(msg)
+		for _, word := range wordsMsg {
+			key := strings.ToLower(word)
+			wordsDistinct[key] = struct{}{}
 		}
 	}
-	return ret
+	return len(wordsDistinct)
 }
