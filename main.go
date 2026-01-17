@@ -1,16 +1,14 @@
 package main
 
-import "strings"
+import (
+	"strings"
+)
 
-func countDistinctWords(messages []string) int {
+func removeProfanity(message *string) {
 	// ?
-	wordsDistinct := make(map[string]struct{})
-	for _, msg := range messages {
-		wordsMsg := strings.Fields(msg)
-		for _, word := range wordsMsg {
-			key := strings.ToLower(word)
-			wordsDistinct[key] = struct{}{}
-		}
+	toReplace := []string{"fubb", "shiz", "witch"}
+	for _, word := range toReplace {
+		replacement := strings.Repeat("*", len(word))
+		*message = strings.ReplaceAll(*message, word, replacement)
 	}
-	return len(wordsDistinct)
 }
