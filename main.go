@@ -1,14 +1,25 @@
 package main
 
-import (
-	"strings"
-)
-
-func removeProfanity(message *string) {
-	// ?
-	toReplace := []string{"fubb", "shiz", "witch"}
-	for _, word := range toReplace {
-		replacement := strings.Repeat("*", len(word))
-		*message = strings.ReplaceAll(*message, word, replacement)
-	}
+type Analytics struct {
+	MessagesTotal     int
+	MessagesFailed    int
+	MessagesSucceeded int
 }
+
+type Message struct {
+	Recipient string
+	Success   bool
+}
+
+// don't touch above this line
+
+func analyzeMessage(ptrAnalytics *Analytics, msg Message) {
+	if msg.Success {
+		ptrAnalytics.MessagesSucceeded++
+	} else {
+		ptrAnalytics.MessagesFailed++
+	}
+	ptrAnalytics.MessagesTotal++
+}
+
+// ?
