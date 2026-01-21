@@ -1,10 +1,15 @@
 package main
 
-func addEmailsToQueue(emails []string) chan string {
+func countReports(numSentCh chan int) int {
 	// ?
-	chn := make(chan string, len(emails))
-	for _, email := range emails {
-		chn <- email
+}
+
+// don't touch below this line
+
+func sendReports(numBatches int, ch chan int) {
+	for i := 0; i < numBatches; i++ {
+		numReports := i*23 + 32%17
+		ch <- numReports
 	}
-	return chn
+	close(ch)
 }
