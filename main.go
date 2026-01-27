@@ -1,7 +1,20 @@
 package main
 
 func countReports(numSentCh chan int) int {
+	/* for {
+	    v, ok := <-ch
+	    if !ok {
+	        break
+	    }
+	    // use v
+	} */
+
 	// ?
+	ret := 0
+	for val := range numSentCh {
+		ret += val
+	}
+	return ret
 }
 
 // don't touch below this line
