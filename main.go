@@ -8,6 +8,22 @@ import (
 
 func logMessages(chEmails, chSms chan string) {
 	// ?
+	for {
+		select {
+		case sms, ok := <-chSms:
+			if ok {
+				logSms(sms)
+			} else {
+				return
+			}
+		case email, ok := <-chEmails:
+			if ok {
+				logEmail(email)
+			} else {
+				return
+			}
+		}
+	}
 }
 
 // don't touch below this line
