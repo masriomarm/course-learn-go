@@ -6,6 +6,22 @@ import (
 
 func saveBackups(snapshotTicker, saveAfter <-chan time.Time, logChan chan string) {
 	// ?
+	for {
+		select {
+		case _, ok := <-snapshotTicker:
+			if ok {
+				takeSnapshot(logChan)
+			}
+		case _, ok := <-saveAfter:
+			if ok {
+				saveSnapshot(logChan)
+				return
+			}
+		default:
+			waitForData(logChan)
+			time.Sleep(time.Millisecond * 500)
+		}
+	}
 }
 
 // don't touch below this line
