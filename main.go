@@ -10,7 +10,7 @@ func pingPong(numPings int) {
 	pongs := make(chan struct{})
 	go ponger(pings, pongs)
 	go pinger(pings, numPings)
-	go func() {
+	func() {
 		i := 0
 		for range pongs {
 			fmt.Println("got pong", i)
