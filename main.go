@@ -1,32 +1,11 @@
 package main
 
-import (
-	"sync"
-	"time"
-)
-
-type safeCounter struct {
-	counts map[string]int
-	mu     *sync.RWMutex
-}
-
-func (sc safeCounter) inc(key string) {
-	sc.mu.Lock()
-	defer sc.mu.Unlock()
-	sc.slowIncrement(key)
-}
-
-func (sc safeCounter) val(key string) int {
-	sc.mu.RLock()
-	defer sc.mu.RUnlock()
-	return sc.counts[key]
-}
-
-// don't touch below this line
-
-func (sc safeCounter) slowIncrement(key string) {
-	tempCounter := sc.counts[key]
-	time.Sleep(time.Microsecond)
-	tempCounter++
-	sc.counts[key] = tempCounter
+func getLast[T any](s []T) T {
+	// ?
+	var ret T
+	length := len(s)
+	if length > 0 {
+		ret = s[length-1]
+	}
+	return ret
 }
